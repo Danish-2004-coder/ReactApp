@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: reactapp
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: reactapp
+
+  template:
+    metadata:
+      labels:
+        app: reactapp
+
+    spec:
+      containers:
+      - name: reactapp
+        image: danish2004/reactapp:latest
+        ports:
+        - containerPort: 80
